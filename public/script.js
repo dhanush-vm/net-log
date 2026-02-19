@@ -99,7 +99,43 @@ document.addEventListener('DOMContentLoaded', () => {
         fetchAndRenderMovies('Fast', 'action-row', 'movie'); // Search for Fast & Furious type movies
     }
 
+    // --- Users Page Logic ---
+    const isUsersPage = path.includes('users.html');
+    if (isUsersPage) {
+        if (!localStorage.getItem('user')) {
+            window.location.href = 'login.html';
+            return;
+        }
+        fetchUsers();
+    }
+
 });
+
+async function fetchUsers() {
+    const tableBody = document.querySelector('#usersTable tbody');
+    try {
+        const response = await fetch('/users');
+        const users = await response.json();
+
+        if (response.ok) {
+            tableBody.innerHTML = '';
+            users.forEach(user => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${user.id}</td>
+                    <td>${user.full_name}</td>
+                    <td>${user.email}</td>
+                `;
+                tableBody.appendChild(row);
+            });
+        } else {
+            tableBody.innerHTML = `<tr><td colspan="3" style="text-align: center; color: red;">Failed to load users: ${users.error}</td></tr>`;
+        }
+    } catch (error) {
+        console.error('Error fetching users:', error);
+        tableBody.innerHTML = `<tr><td colspan="3" style="text-align: center; color: red;">Error processing request.</td></tr>`;
+    }
+}
 
 async function fetchAndRenderMovies(searchTerm, containerId, type = 'movie') {
     const container = document.getElementById(containerId);
