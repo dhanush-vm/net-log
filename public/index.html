@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamHub - Watch Movies & TV Shows</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">StreamHub</div>
+        <div class="nav-links">
+            <span id="userGreeting" style="margin-right: 15px; color: #ddd;"></span>
+            <button id="logoutBtn" class="btn-logout">Logout</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Unlimited Movies, TV Shows, and More.</h1>
+            <p class="hero-description">Watch anywhere. Cancel anytime. Start your free trial today.</p>
+            <button class="btn-hero">Play Now</button>
+        </div>
+    </header>
+
+    <!-- Movie Rows -->
+    <section class="movie-section">
+        <div class="category">
+            <h2 class="row-title">Trending Now</h2>
+            <div class="movie-row" id="trending-row">
+                <!-- Movies injected here -->
+                <div class="loading-spinner"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="movie-section">
+        <div class="category">
+            <h2 class="row-title">Top Rated</h2>
+            <div class="movie-row" id="top-rated-row">
+                <!-- Movies injected here -->
+                <div class="loading-spinner"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="movie-section">
+        <div class="category">
+            <h2 class="row-title">Action Movies</h2>
+            <div class="movie-row" id="action-row">
+                <!-- Movies injected here -->
+                <div class="loading-spinner"></div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+    <script>
+        // Init logic for index page
+        document.addEventListener('DOMContentLoaded', () => {
+            // Auth Guard
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (!user) {
+                window.location.href = 'login.html';
+            } else {
+                document.getElementById('userGreeting').textContent = `Hi, ${user.name}`;
+            }
+        });
+    </script>
+</body>
+
+</html>

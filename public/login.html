@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - StreamHub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="glass-card">
+            <div class="auth-header">
+                <h1>Welcome Back</h1>
+                <p>Login to continue streaming</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" class="form-input" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" class="form-input" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+            <div class="auth-footer">
+                <p>New user? <a href="signup.html">Sign Up</a></p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        // Inline script to init page specific logic if needed, 
+        // but main logic will be in script.js
+        document.addEventListener('DOMContentLoaded', () => {
+             // Check if already logged in
+             if (localStorage.getItem('user')) {
+                 window.location.href = 'index.html';
+             }
+        });
+    </script>
+</body>
+</html>
