@@ -1,28 +1,31 @@
-const { Pool } = require('pg');
+const mysql = require('mysql2/promise');
 require('dotenv').config();
 
-const pool = new Pool({
-    user: process.env.DB_USER,
-    host: process.env.DB_HOST,
-    database: process.env.DB_NAME,
-    password: process.env.DB_PASSWORD,
-    port: process.env.DB_PORT,
-    ssl: {
-        rejectUnauthorized: false,
-    },
-});
+async function testConnection() {
+    console.log('Attempting to connect to database...');
+    console.log(`Host: ${process.env.DB_HOST}`);
+    console.log(`User: ${process.env.DB_USER}`);
+    console.log(`Database: ${process.env.DB_NAME}`);
+    console.log(`Port: ${process.env.DB_PORT}`);
 
-console.log('Attempting to connect to database...');
-console.log(`Host: ${process.env.DB_HOST}`);
-console.log(`User: ${process.env.DB_USER}`);
-console.log(`Database: ${process.env.DB_NAME}`);
-console.log(`Port: ${process.env.DB_PORT}`);
+    try {
+        const connection = await mysql.createConnection({
+            host: process.env.DB_HOST,
+            user: process.env.DB_USER,
+            password: process.env.DB_PASSWORD,
+            database: process.env.DB_NAME,
+            port: process.env.DB_PORT,
+            ssl: { rejectUnauthorized: false }
+        });
 
-pool.query('SELECT NOW()', (err, res) => {
-    if (err) {
-        console.error('Connection error:', err);
-    } else {
-        console.log('Connection successful:', res.rows[0]);
+        console.log('Successfully connected to MySQL!');
+        const [rows] = await connection.execute('SELECT NOW() as now');
+        console.log('Database time:', rows[0].now);
+
+        await connection.end();
+    } catch (err) {
+        console.error('Connection failed:', err);
     }
-    pool.end();
-});
+}
+
+testConnection();

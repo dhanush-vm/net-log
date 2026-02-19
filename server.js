@@ -76,11 +76,11 @@ app.post('/register', async (req, res) => {
         );
         res.status(201).json({ message: 'User registered successfully', user: { id: result.insertId, full_name, email } });
     } catch (err) {
+        console.error("Signup Error:", err);
         if (err.code === 'ER_DUP_ENTRY') {
             return res.status(400).json({ error: 'Email already exists' });
         }
-        console.error(err);
-        res.status(500).json({ error: 'Server error' });
+        res.status(500).json({ error: err.message });
     }
 });
 
@@ -108,8 +108,8 @@ app.post('/login', async (req, res) => {
 
         res.status(200).json({ message: 'Login successful', user: { id: user.id, full_name: user.full_name, email: user.email } });
     } catch (err) {
-        console.error(err);
-        res.status(500).json({ error: 'Server error' });
+        console.error("Login Error:", err);
+        res.status(500).json({ error: err.message });
     }
 });
 // Get All Users (For Testing)
@@ -118,8 +118,8 @@ app.get('/users', async (req, res) => {
         const [rows] = await pool.query('SELECT id, full_name, email FROM users');
         res.json(rows);
     } catch (err) {
-        console.error(err);
-        res.status(500).json({ error: 'Server error' });
+        console.error("Fetch Users Error:", err);
+        res.status(500).json({ error: err.message });
     }
 });
 
